@@ -1,0 +1,23 @@
+# ── .NET 建置輸出 ──
+bin/
+obj/
+*.user
+.vs/
+
+# ── 秘密：絕對不能進版控 ──
+# 現實後果：GitHub 上有機器人 24 小時掃描公開 repo 的 API key，被盜用通常在幾分鐘內發生。
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# ── 執行時產物 ──
+*.log
+logs/
+BenchmarkDotNet.Artifacts/
+
+# ── 編輯器 ──
+.idea/
+.vscode/
