@@ -19,5 +19,9 @@ logs/
 BenchmarkDotNet.Artifacts/
 
 # ── 編輯器 ──
+# 整個 .vscode 預設忽略，避免個人設定進版控；下面三個是共用的 F5 設定，要跟著專案走。
 .idea/
-.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
