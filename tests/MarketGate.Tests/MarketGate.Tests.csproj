@@ -22,4 +22,14 @@
     </PackageReference>
   </ItemGroup>
 
+  <!-- 把錄製的原始訊息複製到輸出目錄，測試才找得到：bin/.../data/okx_trades_raw.jsonl -->
+  <ItemGroup>
+    <None Include="data\*.jsonl" CopyToOutputDirectory="PreserveNewest" LinkBase="data" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MarketGate.Core\MarketGate.Core.csproj" />
+    <ProjectReference Include="..\..\src\MarketGate.Feed\MarketGate.Feed.csproj" />
+  </ItemGroup>
+
 </Project>

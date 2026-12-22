@@ -40,6 +40,7 @@ public sealed class FeedStats
     public long QueueDepthApprox => TradesParsed - TradesConsumed;
 
     public double LastPrice => BitConverter.Int64BitsToDouble(Volatile.Read(ref _lastPriceBits));
+
     public void IncMessages() => Interlocked.Increment(ref _messages);
     public void AddTradesParsed(int n) => Interlocked.Add(ref _tradesParsed, n);
     public void IncTradesConsumed() => Interlocked.Increment(ref _tradesConsumed);
@@ -53,7 +54,8 @@ public sealed class FeedStats
     /// 最後成交價只用於「顯示」，所以用 double 的位元存進 long，就能用原子操作讀寫，不必上鎖。
     /// （decimal 有 16 bytes，無法原子讀寫；要精確值請從 TradeTick 本身拿，不要從統計拿。）
     /// </summary>
-    public void SetLastPrice(decimal price) => Volatile.Write(ref _lastPriceBits, BitConverter.DoubleToInt64Bits((double)price));
+    public void SetLastPrice(decimal price) =>
+        Volatile.Write(ref _lastPriceBits, BitConverter.DoubleToInt64Bits((double)price));
 
     /// <summary>
     /// 記錄一筆「本機收到時間 − 交易所時間」。
@@ -87,6 +89,4 @@ public sealed class FeedStats
     {
         _latencyMaxMs = long.MinValue;
     }
-
 }
-
